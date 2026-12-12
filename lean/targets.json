@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-024223-6B22-WeakShuffleCasesNineAndThirteenAreGradedIsomorphic",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each $i\\in\\{9,13\\}$, use the weak shuffle product $\\star_i$ on $K\\langle X\\rangle$. The empty word $1$ is the unit. Define the product by $K$-bilinear extension of the recursion below, for all letters $x,y\\in X$ and all words $u,v\\in X^*$. Juxtaposition with a letter means prefixing the letter, extended linearly to sums of words.\n\n$$\n(xu)\\star_i(yv)\n = f_{1,i}(x,y)\\,x\\bigl(u\\star_i(yv)\\bigr)\n + f_{2,i}(x,y)\\,y\\bigl((xu)\\star_i v\\bigr).\n$$\n\nFor distinct $x,y\\in X$, set $f_{2,i}(x,y)=f_{1,i}(y,x)$. Read the coefficient tuples in the order below.\n\n$$\n\\bigl(f_{1,i}(a,b), f_{1,i}(b,a), f_{1,i}(b,c), f_{1,i}(c,b), f_{1,i}(a,c), f_{1,i}(c,a),\n f_{1,i}(a,a), f_{2,i}(a,a), f_{1,i}(b,b), f_{2,i}(b,b), f_{1,i}(c,c), f_{2,i}(c,c)\\bigr).\n$$\n\n$$\nC_9=(1,0,0,0,0,0,1,1,1,1,0,0),\\qquad\nC_{13}=(1,1,0,0,0,0,1,1,1,1,0,0).\n$$\n\nOver an arbitrary such field $K$, does there exist a $K$-algebra isomorphism $(K\\langle X\\rangle,\\star_9)\\cong(K\\langle X\\rangle,\\star_{13})$ that preserves the word-length grading?",
+          "title": "Graded isomorphism for weak shuffle cases nine and thirteen",
+          "value": "The comparison tests which differences in the recursion coefficients survive passage to the graded algebra and refines the classification on three letters."
+        },
+        "zh": {
+          "statement": "对每个 $i\\in\\{9,13\\}$，在 $K\\langle X\\rangle$ 上取弱洗牌积 $\\star_i$，以空词 $1$ 为单位。对任意字母 $x,y\\in X$ 和任意词 $u,v\\in X^*$，按下式递推，并作 $K$-双线性延拓。字母与词的并置表示把字母接在词首，并线性延拓到词的线性组合。\n\n$$\n(xu)\\star_i(yv)\n = f_{1,i}(x,y)\\,x\\bigl(u\\star_i(yv)\\bigr)\n + f_{2,i}(x,y)\\,y\\bigl((xu)\\star_i v\\bigr).\n$$\n\n对不同字母 $x,y\\in X$，令 $f_{2,i}(x,y)=f_{1,i}(y,x)$。系数元组按下列顺序读取。\n\n$$\n\\bigl(f_{1,i}(a,b), f_{1,i}(b,a), f_{1,i}(b,c), f_{1,i}(c,b), f_{1,i}(a,c), f_{1,i}(c,a),\n f_{1,i}(a,a), f_{2,i}(a,a), f_{1,i}(b,b), f_{2,i}(b,b), f_{1,i}(c,c), f_{2,i}(c,c)\\bigr).\n$$\n\n$$\nC_9=(1,0,0,0,0,0,1,1,1,1,0,0),\\qquad\nC_{13}=(1,1,0,0,0,0,1,1,1,1,0,0).\n$$\n\n对任意这样的域 $K$，是否存在保持词长分次的 $K$-代数同构 $(K\\langle X\\rangle,\\star_9)\\cong(K\\langle X\\rangle,\\star_{13})$？",
+          "title": "弱洗牌代数第九型与第十三型的分次同构问题",
+          "value": "这个比较检验递推系数的差异是否会反映在分次代数的同构类上，并细化三字母情形的分类。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Cécile Mammez"
+        ],
+        "locator": "Section Two point Three, end of the proof of Proposition Twenty, first unresolved pair, page 17. The defining tuples are on page 16. Definition Nine and Theorem Ten give the recursion and the coefficient symmetry.",
+        "path": "README.md",
+        "prior_credit": "Cécile Mammez defined both weak shuffle products and identified their comparison as unresolved in the proof of Proposition Twenty.",
+        "revision": "92f0b8de2348fbac8df2b9261b86454934e60b07",
+        "sha256": "aff221cc10551adb1c959ea81e5ffd9db36f25dba8bb609b64fa358fe5b06c4c"
+      },
+      "state": "preparing",
+      "target_digest": "96f340d7091f2fba8ece4e5c9866669197e5c44768233ec2a57ae9892d391c0b"
+    }
+  }
 }
