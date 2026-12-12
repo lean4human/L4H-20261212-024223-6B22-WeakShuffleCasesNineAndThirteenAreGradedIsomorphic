@@ -24,6 +24,30 @@
           "value": "这个比较检验递推系数的差异是否会反映在分次代数的同构类上，并细化三字母情形的分类。"
         }
       },
+      "review": {
+        "boundary_cases": "The recursion handles the empty word in either input and terminates by total word length. Degree zero consists of scalar multiples of the empty word.",
+        "correspondence": {
+          "conclusion": "For each such field the frozen proposition asks for a linear equivalence fixing the empty word and preserving the product and each homogeneous component.",
+          "correspondence": "A three-element finite type represents the letters, lists represent the words, finitely supported functions represent linear combinations, and the Boolean choice selects the coefficient tables.",
+          "definitions": "Words over three letters form the basis, their grading is length, and the multiplication extends the two-branch recursion bilinearly with the indicated coefficients.",
+          "hypotheses": "The base field has characteristic zero, as in Propositions Twelve and Thirteen invoked in the proof. The alphabet consists of the three letters of Section Two point Three.",
+          "reviewer": "site-review-2Ab9CXuCOflE0o1IMkdeVqNxUbeXiUeGS1tPVqtRXV0",
+          "scope": "The frozen proposition addresses the first unresolved pair. A counterexample over one admissible field would refute the universal statement, while a classification by base field would require further information.",
+          "source_statement": "The final paragraph of the proof of Proposition Twenty explicitly leaves the comparison between cases nine and thirteen undecided. The proposition defines the relation by homogeneous isomorphism."
+        },
+        "dependencies": "The mathematical inputs are Definitions Eight and Nine, Theorem Ten and the case table. The target uses Mathlib and directly expresses the graded comparison.",
+        "domains": "The domains are characteristic-zero fields, all finite words over the fixed three letters, and all finitely supported linear combinations of those words.",
+        "evidence": {
+          "audit_sha256": "8ff188ec3e50a1bff3d93639a71930e57fa29e6d79071d843bbbb1bcde5e3bad",
+          "owner_pull_request": 1,
+          "proposal_sha256": "ddd8bd4de62f2b5edcae93b1f57870733e9f89bd8a7295da09572606647290b1"
+        },
+        "nonvacuity": "Characteristic-zero fields exist, the word space has its empty-word basis vector, and the two coefficient tables specify concrete products on the full space.",
+        "preparer": "site-publication-92f0b8de2348fbac8df2b9261b86454934e60b07",
+        "reviewer": "site-review-2Ab9CXuCOflE0o1IMkdeVqNxUbeXiUeGS1tPVqtRXV0",
+        "source_sha256": "aff221cc10551adb1c959ea81e5ffd9db36f25dba8bb609b64fa358fe5b06c4c",
+        "target_digest": "96f340d7091f2fba8ece4e5c9866669197e5c44768233ec2a57ae9892d391c0b"
+      },
       "source": {
         "authors": [
           "Cécile Mammez"
@@ -34,7 +58,7 @@
         "revision": "92f0b8de2348fbac8df2b9261b86454934e60b07",
         "sha256": "aff221cc10551adb1c959ea81e5ffd9db36f25dba8bb609b64fa358fe5b06c4c"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "96f340d7091f2fba8ece4e5c9866669197e5c44768233ec2a57ae9892d391c0b"
     }
   }
