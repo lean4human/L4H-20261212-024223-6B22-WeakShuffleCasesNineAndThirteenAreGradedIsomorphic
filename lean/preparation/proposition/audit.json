@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The empty list gives the degree-zero basis word and lists of each positive length use the same three letters.",
+      "clause": "base-field-and-word-space",
+      "conclusion": "Both products use the same word space over the chosen field with the decomposition by list length.",
+      "definitions": "The three elements of Fin three represent a, b and c. Lists give finite words and finitely supported functions give their free vector space.",
+      "dependencies": "The carrier uses the standard finite type, list and finitely supported function constructions from Mathlib.",
+      "hypotheses": "Characteristic zero is the field setting of the two normalization propositions expressly used in the proof of Proposition Twenty.",
+      "nonvacuity": "The rational field is an instance and the empty word gives a basis vector, so the field assumption and carrier are inhabited.",
+      "quantifiers": "The outer quantifier ranges over characteristic-zero fields. Every finite word over the fixed alphabet occurs in the basis.",
+      "scope_and_credit": "Mammez defines the word space and length grading in Definition Eight and fixes exactly three letters in Section Two point Three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Each recursion removes one letter. Fuel starts one greater than combined length, so a unit branch is reached before zero fuel.",
+      "clause": "unit-recursion-and-bilinearity",
+      "conclusion": "The two recursive terms and the double finite sum realize the displayed weak shuffle recursion and bilinear extension.",
+      "definitions": "The first branch prefixes the left head and removes it from the left input. The second prefixes the right head and removes it from the right input.",
+      "dependencies": "Finite-support domain mapping by list prefix and the two sums realize linear prefixing and bilinear multiplication.",
+      "hypotheses": "The two-branch rule applies when both inputs have heads. For an empty input the corresponding unit branch applies.",
+      "nonvacuity": "Both weighted branches are represented and either empty input gives the singleton of the other word with coefficient one.",
+      "quantifiers": "Both products use the same recursive scheme for all leading letters and all finite tails, followed by extension to all finite linear combinations.",
+      "scope_and_credit": "Mammez gives the unit and recursion in Definition Nine. The weak shuffle specialization sets the contraction contribution to zero.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both diagonal coefficients for a and b are one and both for c are zero. All off-diagonal coefficients involving c are zero.",
+      "clause": "coefficients-and-case-tuples",
+      "conclusion": "Reversing the arguments in the second branch matches the second coefficient. The entries on each diagonal already agree.",
+      "definitions": "The Boolean switch makes the first coefficient at b followed by a zero in case nine and one in case thirteen. Every other displayed entry is shared.",
+      "dependencies": "Theorem Ten gives the symmetry for distinct letters. The case table explicitly includes both systems among the weak shuffle products.",
+      "hypotheses": "The six off-diagonal first coefficients and two diagonal coefficients for each letter determine the two coefficient functions.",
+      "nonvacuity": "The two fixed tables differ in one ordered entry and give specific products over each admissible field.",
+      "quantifiers": "Coefficient reversal applies to every ordered pair of different letters. Case selection fixes the coefficient system for all word products.",
+      "scope_and_credit": "The tuples come from Mammez’s three-letter case table on page sixteen, with the order of arguments preserved.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The map fixes the degree-zero unit and the multiplication identity includes inputs that are zero or the unit.",
+      "clause": "existence-unit-and-multiplication",
+      "conclusion": "The identity intertwines the product for case nine with the product for case thirteen and expresses the positive direction of the comparison.",
+      "definitions": "The linear equivalence supplies a bijective linear map, with equalities requiring preservation of the unit and multiplication.",
+      "dependencies": "Mathlib supplies linear equivalences. The fixed upstream normalization theorem compares each product with its own normalization.",
+      "hypotheses": "The source and destination products are the false and true cases of the tables respectively over the same field.",
+      "nonvacuity": "The witness has to obey multiplicativity between the two concrete products on the full word space for each field.",
+      "quantifiers": "The existential linear equivalence is inside the universal field quantifier. Multiplication preservation ranges over all elements of the carrier.",
+      "scope_and_credit": "The first unresolved pair in the proof of Proposition Twenty is Mammez’s comparison of cases nine and thirteen on three letters.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Degree zero is represented by the empty word and the universal coefficient condition covers all lengths.",
+      "clause": "word-length-grading",
+      "conclusion": "The map preserves every homogeneous component. Bijectivity and the direct sum by length give this property for its inverse.",
+      "definitions": "The coefficient of a wrong-length output word is zero in the image of a basis word. Thus the image has the same degree.",
+      "dependencies": "The equivalence of the two formulations uses linearity and decomposition of finite support by word length.",
+      "hypotheses": "The grade is length and every vector has finite support. The same linear equivalence also satisfies the multiplication condition.",
+      "nonvacuity": "The alphabet provides words of distinct lengths, so the grading condition imposes a substantive restriction.",
+      "quantifiers": "Lean tests every input basis word and every output basis word of different length. Linearity extends the condition to each homogeneous subspace.",
+      "scope_and_credit": "The length grading and the homogeneous isomorphism relation appear explicitly in Mammez’s original paper.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "ddd8bd4de62f2b5edcae93b1f57870733e9f89bd8a7295da09572606647290b1",
+  "repository": "lean4human/L4H-20261212-024223-6B22-WeakShuffleCasesNineAndThirteenAreGradedIsomorphic",
+  "reviewer_operation": "site-review-2Ab9CXuCOflE0o1IMkdeVqNxUbeXiUeGS1tPVqtRXV0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The five clauses cover the complete first unresolved comparison in the proof of Proposition Twenty. Definitions Eight and Nine give the carrier, unit, recursion and grading. Theorem Ten and the case table give the coefficients. The classification relation fixes the homogeneous isomorphism question, and the normalization propositions invoked in its proof fix the characteristic-zero setting. Both recursion branches, both tables and all quantifiers in the positive comparison are represented.",
+  "source_digest": "aff221cc10551adb1c959ea81e5ffd9db36f25dba8bb609b64fa358fe5b06c4c",
+  "target_id": "proposition"
+}

@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $K$ be a field of characteristic zero and let $X=\\{a,b,c\\}$. Let $K\\langle X\\rangle$ be the $K$-vector space with basis the finite words on $X$, graded by word length.",
+      "id": "base-field-and-word-space",
+      "lean_fragment": "  ∀ (K : Type*) [Field K] [CharZero K],\n    let Letter := Fin 3\n    let Word := List Letter\n    let WordSpace := Word →₀ K",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each $i\\in\\{9,13\\}$, use the weak shuffle product $\\star_i$ on $K\\langle X\\rangle$. The empty word $1$ is the unit. Define the product by $K$-bilinear extension of the recursion below, for all letters $x,y\\in X$ and all words $u,v\\in X^*$. Juxtaposition with a letter means prefixing the letter, extended linearly to sums of words.\n\n$$\n(xu)\\star_i(yv)\n = f_{1,i}(x,y)\\,x\\bigl(u\\star_i(yv)\\bigr)\n + f_{2,i}(x,y)\\,y\\bigl((xu)\\star_i v\\bigr).\n$$",
+      "id": "unit-recursion-and-bilinearity",
+      "lean_fragment": "    let shuffleWords (caseThirteen : Bool) (u v : Word) : WordSpace :=\n      Nat.rec (motive := fun _ => Word → Word → WordSpace)\n        (fun _ _ => 0)\n        (fun _ previous left right =>\n          match left, right with\n          | [], _ => Finsupp.single right 1\n          | _, [] => Finsupp.single left 1\n          | a :: leftTail, b :: rightTail =>\n            firstCoefficient caseThirteen a b •\n                Finsupp.lmapDomain K K (List.cons a) (previous leftTail (b :: rightTail)) +\n            firstCoefficient caseThirteen b a •\n                Finsupp.lmapDomain K K (List.cons b) (previous (a :: leftTail) rightTail))\n        (u.length + v.length + 1) u v\n    let product (caseThirteen : Bool) (x y : WordSpace) : WordSpace :=\n      x.sum fun u r => y.sum fun v s => (r * s) • shuffleWords caseThirteen u v\n    let emptyWord : WordSpace := Finsupp.single ([] : Word) 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For distinct $x,y\\in X$, set $f_{2,i}(x,y)=f_{1,i}(y,x)$. Read the coefficient tuples in the order below.\n\n$$\n\\bigl(f_{1,i}(a,b), f_{1,i}(b,a), f_{1,i}(b,c), f_{1,i}(c,b), f_{1,i}(a,c), f_{1,i}(c,a),\n f_{1,i}(a,a), f_{2,i}(a,a), f_{1,i}(b,b), f_{2,i}(b,b), f_{1,i}(c,c), f_{2,i}(c,c)\\bigr).\n$$\n\n$$\nC_9=(1,0,0,0,0,0,1,1,1,1,0,0),\\qquad\nC_{13}=(1,1,0,0,0,0,1,1,1,1,0,0).\n$$",
+      "id": "coefficients-and-case-tuples",
+      "lean_fragment": "    let firstCoefficient (caseThirteen : Bool) (x y : Letter) : K :=\n      if (x = 0 ∧ y = 0) ∨ (x = 0 ∧ y = 1) ∨ (x = 1 ∧ y = 1) ∨\n          (caseThirteen = true ∧ x = 1 ∧ y = 0) then 1 else 0\n    let shuffleWords (caseThirteen : Bool) (u v : Word) : WordSpace :=\n      Nat.rec (motive := fun _ => Word → Word → WordSpace)\n        (fun _ _ => 0)\n        (fun _ previous left right =>\n          match left, right with\n          | [], _ => Finsupp.single right 1\n          | _, [] => Finsupp.single left 1\n          | a :: leftTail, b :: rightTail =>\n            firstCoefficient caseThirteen a b •\n                Finsupp.lmapDomain K K (List.cons a) (previous leftTail (b :: rightTail)) +\n            firstCoefficient caseThirteen b a •\n                Finsupp.lmapDomain K K (List.cons b) (previous (a :: leftTail) rightTail))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Over an arbitrary such field $K$, does there exist a $K$-algebra isomorphism $(K\\langle X\\rangle,\\star_9)\\cong(K\\langle X\\rangle,\\star_{13})$ that preserves the word-length grading?",
+      "id": "existence-unit-and-multiplication",
+      "lean_fragment": "    let emptyWord : WordSpace := Finsupp.single ([] : Word) 1\n    ∃ φ : WordSpace ≃ₗ[K] WordSpace,\n      φ emptyWord = emptyWord ∧\n      (∀ x y, φ (product false x y) = product true (φ x) (φ y)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Over an arbitrary such field $K$, does there exist a $K$-algebra isomorphism $(K\\langle X\\rangle,\\star_9)\\cong(K\\langle X\\rangle,\\star_{13})$ that preserves the word-length grading?",
+      "id": "word-length-grading",
+      "lean_fragment": "    ∃ φ : WordSpace ≃ₗ[K] WordSpace,\n      φ emptyWord = emptyWord ∧\n      (∀ x y, φ (product false x y) = product true (φ x) (φ y)) ∧\n      ∀ u v : Word, v.length ≠ u.length → φ (Finsupp.single u 1) v = 0",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-92f0b8de2348fbac8df2b9261b86454934e60b07",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition asks whether every field of characteristic zero admits a linear bijection that takes the product of case nine to the product of case thirteen, fixes the empty word and preserves word length.",
+      "credit": "Cécile Mammez defined the two products and reported that their comparison was unresolved in the proof of Proposition Twenty in the third version of Weak stuffle algebras.",
+      "motivation": "This comparison determines whether two explicit weak shuffle products on three letters belong to the same graded isomorphism class and refines the bounds in Mammez’s classification.",
+      "statement": "For each $i\\in\\{9,13\\}$, use the weak shuffle product $\\star_i$ on $K\\langle X\\rangle$. The empty word $1$ is the unit. Define the product by $K$-bilinear extension of the recursion below, for all letters $x,y\\in X$ and all words $u,v\\in X^*$. Juxtaposition with a letter means prefixing the letter, extended linearly to sums of words.\n\n$$\n(xu)\\star_i(yv)\n = f_{1,i}(x,y)\\,x\\bigl(u\\star_i(yv)\\bigr)\n + f_{2,i}(x,y)\\,y\\bigl((xu)\\star_i v\\bigr).\n$$\n\nFor distinct $x,y\\in X$, set $f_{2,i}(x,y)=f_{1,i}(y,x)$. Read the coefficient tuples in the order below.\n\n$$\n\\bigl(f_{1,i}(a,b), f_{1,i}(b,a), f_{1,i}(b,c), f_{1,i}(c,b), f_{1,i}(a,c), f_{1,i}(c,a),\n f_{1,i}(a,a), f_{2,i}(a,a), f_{1,i}(b,b), f_{2,i}(b,b), f_{1,i}(c,c), f_{2,i}(c,c)\\bigr).\n$$\n\n$$\nC_9=(1,0,0,0,0,0,1,1,1,1,0,0),\\qquad\nC_{13}=(1,1,0,0,0,0,1,1,1,1,0,0).\n$$\n\nOver an arbitrary such field $K$, does there exist a $K$-algebra isomorphism $(K\\langle X\\rangle,\\star_9)\\cong(K\\langle X\\rangle,\\star_{13})$ that preserves the word-length grading?",
+      "title": "Graded isomorphism for weak shuffle cases nine and thirteen"
+    },
+    "zh": {
+      "contribution": "冻结命题询问每个特征零域上是否都存在从第九型到第十三型的线性双射，要求它保持弱洗牌积、固定空词，并保持词长分次。",
+      "credit": "塞西尔·马梅兹定义了这两个积，并在《弱混洗代数》第三版命题二十的证明中将这对情形列为未判定。",
+      "motivation": "比较三字母上的两个具体弱洗牌积，可以确定它们是否属于同一个分次同构类，并细化马梅兹给出的分类界。",
+      "statement": "对每个 $i\\in\\{9,13\\}$，在 $K\\langle X\\rangle$ 上取弱洗牌积 $\\star_i$，以空词 $1$ 为单位。对任意字母 $x,y\\in X$ 和任意词 $u,v\\in X^*$，按下式递推，并作 $K$-双线性延拓。字母与词的并置表示把字母接在词首，并线性延拓到词的线性组合。\n\n$$\n(xu)\\star_i(yv)\n = f_{1,i}(x,y)\\,x\\bigl(u\\star_i(yv)\\bigr)\n + f_{2,i}(x,y)\\,y\\bigl((xu)\\star_i v\\bigr).\n$$\n\n对不同字母 $x,y\\in X$，令 $f_{2,i}(x,y)=f_{1,i}(y,x)$。系数元组按下列顺序读取。\n\n$$\n\\bigl(f_{1,i}(a,b), f_{1,i}(b,a), f_{1,i}(b,c), f_{1,i}(c,b), f_{1,i}(a,c), f_{1,i}(c,a),\n f_{1,i}(a,a), f_{2,i}(a,a), f_{1,i}(b,b), f_{2,i}(b,b), f_{1,i}(c,c), f_{2,i}(c,c)\\bigr).\n$$\n\n$$\nC_9=(1,0,0,0,0,0,1,1,1,1,0,0),\\qquad\nC_{13}=(1,1,0,0,0,0,1,1,1,1,0,0).\n$$\n\n对任意这样的域 $K$，是否存在保持词长分次的 $K$-代数同构 $(K\\langle X\\rangle,\\star_9)\\cong(K\\langle X\\rangle,\\star_{13})$？",
+      "title": "弱洗牌代数第九型与第十三型的分次同构问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-024223-6B22-WeakShuffleCasesNineAndThirteenAreGradedIsomorphic",
+  "review_scope": {
+    "boundary_cases": "The recursion handles the empty word in either input and terminates by total word length. Degree zero consists of scalar multiples of the empty word.",
+    "correspondence": {
+      "conclusion": "For each such field the frozen proposition asks for a linear equivalence fixing the empty word and preserving the product and each homogeneous component.",
+      "correspondence": "A three-element finite type represents the letters, lists represent the words, finitely supported functions represent linear combinations, and the Boolean choice selects the coefficient tables.",
+      "definitions": "Words over three letters form the basis, their grading is length, and the multiplication extends the two-branch recursion bilinearly with the indicated coefficients.",
+      "hypotheses": "The base field has characteristic zero, as in Propositions Twelve and Thirteen invoked in the proof. The alphabet consists of the three letters of Section Two point Three.",
+      "reviewer": "site-review-2Ab9CXuCOflE0o1IMkdeVqNxUbeXiUeGS1tPVqtRXV0",
+      "scope": "The frozen proposition addresses the first unresolved pair. A counterexample over one admissible field would refute the universal statement, while a classification by base field would require further information.",
+      "source_statement": "The final paragraph of the proof of Proposition Twenty explicitly leaves the comparison between cases nine and thirteen undecided. The proposition defines the relation by homogeneous isomorphism."
+    },
+    "dependencies": "The mathematical inputs are Definitions Eight and Nine, Theorem Ten and the case table. The target uses Mathlib and directly expresses the graded comparison.",
+    "domains": "The domains are characteristic-zero fields, all finite words over the fixed three letters, and all finitely supported linear combinations of those words.",
+    "nonvacuity": "Characteristic-zero fields exist, the word space has its empty-word basis vector, and the two coefficient tables specify concrete products on the full space.",
+    "preparer": "site-publication-92f0b8de2348fbac8df2b9261b86454934e60b07",
+    "reviewer": "site-review-2Ab9CXuCOflE0o1IMkdeVqNxUbeXiUeGS1tPVqtRXV0",
+    "source_sha256": "aff221cc10551adb1c959ea81e5ffd9db36f25dba8bb609b64fa358fe5b06c4c",
+    "target_digest": "96f340d7091f2fba8ece4e5c9866669197e5c44768233ec2a57ae9892d391c0b"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Cécile Mammez"
+    ],
+    "locator": "Section Two point Three, end of the proof of Proposition Twenty, first unresolved pair, page 17. The defining tuples are on page 16. Definition Nine and Theorem Ten give the recursion and the coefficient symmetry.",
+    "path": "README.md",
+    "prior_credit": "Cécile Mammez defined both weak shuffle products and identified their comparison as unresolved in the proof of Proposition Twenty.",
+    "revision": "92f0b8de2348fbac8df2b9261b86454934e60b07",
+    "sha256": "aff221cc10551adb1c959ea81e5ffd9db36f25dba8bb609b64fa358fe5b06c4c"
+  },
+  "source_digest": "aff221cc10551adb1c959ea81e5ffd9db36f25dba8bb609b64fa358fe5b06c4c",
+  "sources": {
+    "README.md": {
+      "sha256": "aff221cc10551adb1c959ea81e5ffd9db36f25dba8bb609b64fa358fe5b06c4c"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ (K : Type*) [Field K] [CharZero K],\n    let Letter := Fin 3\n    let Word := List Letter\n    let WordSpace := Word →₀ K\n    let firstCoefficient (caseThirteen : Bool) (x y : Letter) : K :=\n      if (x = 0 ∧ y = 0) ∨ (x = 0 ∧ y = 1) ∨ (x = 1 ∧ y = 1) ∨\n          (caseThirteen = true ∧ x = 1 ∧ y = 0) then 1 else 0\n    let shuffleWords (caseThirteen : Bool) (u v : Word) : WordSpace :=\n      Nat.rec (motive := fun _ => Word → Word → WordSpace)\n        (fun _ _ => 0)\n        (fun _ previous left right =>\n          match left, right with\n          | [], _ => Finsupp.single right 1\n          | _, [] => Finsupp.single left 1\n          | a :: leftTail, b :: rightTail =>\n            firstCoefficient caseThirteen a b •\n                Finsupp.lmapDomain K K (List.cons a) (previous leftTail (b :: rightTail)) +\n            firstCoefficient caseThirteen b a •\n                Finsupp.lmapDomain K K (List.cons b) (previous (a :: leftTail) rightTail))\n        (u.length + v.length + 1) u v\n    let product (caseThirteen : Bool) (x y : WordSpace) : WordSpace :=\n      x.sum fun u r => y.sum fun v s => (r * s) • shuffleWords caseThirteen u v\n    let emptyWord : WordSpace := Finsupp.single ([] : Word) 1\n    ∃ φ : WordSpace ≃ₗ[K] WordSpace,\n      φ emptyWord = emptyWord ∧\n      (∀ x y, φ (product false x y) = product true (φ x) (φ y)) ∧\n      ∀ u v : Word, v.length ≠ u.length → φ (Finsupp.single u 1) v = 0\n",
+    "state": "preparing",
+    "target_digest": "96f340d7091f2fba8ece4e5c9866669197e5c44768233ec2a57ae9892d391c0b"
+  },
+  "target_id": "proposition"
+}
